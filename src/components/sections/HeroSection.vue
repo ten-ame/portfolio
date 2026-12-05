@@ -59,7 +59,13 @@
           >デザインどおりに。</span
         >
       </h1>
-      <p class="hero-intro">{{ profile.intro }}</p>
+      <p class="hero-intro">
+        <template v-for="(line, i) in introLines" :key="i"
+          ><br v-if="i" /><span v-for="(phrase, j) in line" :key="j" class="phrase">{{
+            phrase
+          }}</span></template
+        >
+      </p>
     </div>
 
     <div class="hero-box">
@@ -162,6 +168,10 @@ import { heroStatus } from '@/data/status'
 import { useTypewriter } from '@/composables/useTypewriter'
 
 const name = profile.name
+
+// 自己紹介: \n で改行し、各行は「、」のあとで区切る
+// (区切りごとにかたまりにして、狭い画面でも単語の途中で折り返さない)
+const introLines = profile.intro.split('\n').map((line) => line.split(/(?<=、)/))
 const message = name + 'が あらわれた!'
 const { count, done, start, reset } = useTypewriter(message)
 
@@ -223,10 +233,10 @@ async function onWindowClosed() {
   background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1.2px, transparent 1.4px);
   background-size: 20px 20px;
 
-  // SP: 画面の高さ - ヘッダーにおさめる。ステータス窓(約480px)が入るよう最低 520px
+  // SP: 画面の高さ - ヘッダーにおさめる。自己紹介・PRESS START・地面が重ならないよう最低 550px
   @include sp {
-    height: max(520px, calc(100vh - var(--header-h, 76px)));
-    height: max(520px, calc(100svh - var(--header-h, 76px)));
+    height: max(550px, calc(100vh - var(--header-h, 76px)));
+    height: max(550px, calc(100svh - var(--header-h, 76px)));
     background-size: 16px 16px;
   }
 }
@@ -279,7 +289,7 @@ async function onWindowClosed() {
   padding: 64px 20px 0;
 
   @include sp {
-    padding-top: 56px;
+    padding-top: 40px;
   }
 }
 
@@ -328,6 +338,11 @@ async function onWindowClosed() {
   }
 }
 
+// 「、」までのかたまり。折り返しはかたまりの間だけ
+.phrase {
+  display: inline-block;
+}
+
 // PRESS START / ステータス窓の置き場所
 .hero-box {
   position: absolute;
@@ -339,8 +354,9 @@ async function onWindowClosed() {
   justify-content: center;
   padding: 0 20px;
 
+  // SP: 自己紹介(4行)の下に置く
   @include sp {
-    top: 290px;
+    top: 336px;
     padding: 0 10px;
   }
 }
@@ -605,7 +621,7 @@ async function onWindowClosed() {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 5px 10px 7px; // ドット文字の字面が下に寄るので 1px 持ち上げる
   font-size: 18px;
   color: $c-white;
   text-decoration: none;

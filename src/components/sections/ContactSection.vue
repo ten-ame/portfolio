@@ -25,7 +25,15 @@
             >{{ o.label }}
           </a>
         </nav>
-        <PixelSprite name="gray" :width="72" class="menu-cat" />
+        <!-- グレーの子: PC はウィンドウの上のふちを左右に歩く / SP は右上にすわる -->
+        <div class="menu-cat-track" aria-hidden="true">
+          <PixelSprite
+            name="gray"
+            :width="80"
+            class="menu-cat walker"
+            :style="{ '--walker-size': '80px', '--walker-duration': '14s' }"
+          />
+        </div>
       </GameWindow>
     </div>
   </section>
@@ -41,7 +49,6 @@ import { profile } from '@/data/profile'
 const cur = ref(0)
 const options = [
   { label: 'メールで れんらくする', href: profile.links.email },
-  { label: 'しょくむけいれきしょを もらう', href: profile.links.resume },
   { label: 'GitHub を みる', href: profile.links.github, external: true },
 ]
 </script>
@@ -118,7 +125,7 @@ const options = [
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 6px 0;
+  padding: 5px 0 7px; // ドット文字の字面が下に寄るので 1px 持ち上げる
   color: $c-white;
   font-size: 18px;
   text-decoration: none;
@@ -137,15 +144,30 @@ const options = [
   color: $c-gold;
 }
 
-.menu-cat {
+// グレーの子の通り道: ウィンドウの上のふち(足元が少しふちに乗る高さ)
+.menu-cat-track {
   position: absolute;
-  right: 20px;
-  top: -60px;
+  left: 24px;
+  right: 24px;
+  bottom: calc(100% - 6px);
+  height: 80px;
+  pointer-events: none;
 
+  // SP: 歩かずに右上にすわる
   @include sp {
-    width: 56px;
-    height: 56px;
-    top: -48px;
+    left: auto;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    bottom: calc(100% - 8px);
+  }
+}
+.menu-cat {
+  @include sp {
+    width: 60px;
+    height: 60px;
+    animation: none;
+    left: 0;
   }
 }
 </style>

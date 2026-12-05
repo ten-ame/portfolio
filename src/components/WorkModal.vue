@@ -5,14 +5,15 @@
         <!-- Top bar -->
         <div class="wm-bar">
           <p class="wm-bar-text">
-            <span aria-hidden="true" style="color: #f4da49">▶ </span>{{ item.title }} を しらべた!
+            <span aria-hidden="true" style="color: #f4da49">▶ </span>{{ item.title }}
+            <span class="nowrap">を しらべた!</span>
           </p>
           <button type="button" class="wm-close wm-btn" aria-label="閉じる" @click="emit('close')">
             <PixelIcon name="close" :size="16" color="#000000" />
           </button>
         </div>
 
-        <div class="wm-body">
+        <div class="wm-body" :class="{ 'is-lp': item.kind === 'lp' }">
           <div class="wm-head">
             <div class="wm-meta">
               <span class="chip" :style="{ background: item.chip }">{{ item.tag }}</span>
@@ -99,7 +100,10 @@
                   </div>
                   <div>
                     <dt>ばいたい</dt>
-                    <dd>{{ bSel.media }}</dd>
+                    <dd>
+                      {{ bSel.media
+                      }}<span v-if="bSel.self" class="self-tag self-tag-dark">自主制作</span>
+                    </dd>
                   </div>
                   <div>
                     <dt>もくてき</dt>
@@ -129,13 +133,13 @@
                 <div class="banner-grid">
                   <button
                     v-for="(b, i) in banners"
-                    :key="b.size"
+                    :key="i"
                     type="button"
                     class="wm-thumb"
                     :aria-label="`バナー ${i + 1}: ${b.media} ${b.size} を拡大して見る`"
                     @click="bannerSel = i"
                   >
-                    <span class="wm-thumb-box">
+                    <span class="wm-thumb-box" :class="{ 'is-wide': ratioOf(b.ratio) > 2 }">
                       <span
                         class="wm-thumb-img"
                         :style="{ aspectRatio: b.ratio, width: thumbW(b.ratio), background: b.bg }"
@@ -144,7 +148,13 @@
                         <template v-else>{{ b.size }}</template>
                       </span>
                     </span>
-                    <span class="wm-thumb-label">{{ b.media }}</span>
+                    <!-- 媒体名は「(」の手前でだけ折り返す(例: Webサイト / (キャンペーン))。自主制作はその横に -->
+                    <span class="wm-thumb-label"
+                      ><span v-for="(part, k) in b.media.split(/(?=\()/)" :key="k" class="phrase">{{
+                        part
+                      }}</span
+                      ><span v-if="b.self" class="self-tag">自主制作</span></span
+                    >
                   </button>
                 </div>
                 <p class="banner-hint">クリックで おおきく みられます</p>
@@ -158,26 +168,66 @@
                 /></span>
               </a>
             </div>
+
+            <!-- 担当範囲など + 目的
+                 コーディング: 左カラム(画像の下) / LP・バナー: 画像が高いので右カラム(工夫したポイントの上) -->
+            <div v-if="item.kind === 'code'" class="wm-about">
+              <!-- Facts -->
+              <div class="facts">
+                <div
+                  v-for="f in facts"
+                  :key="f.label"
+                  class="fact"
+                  :class="{ 'fact-wide': f.label === '担当範囲' }"
+                >
+                  <p class="fact-label">{{ f.label }}</p>
+                  <p class="fact-value">
+                    <template v-for="(part, k) in splitSlash(f.value)" :key="k"
+                      ><span class="fact-part">{{ part }}</span
+                      >{{ ' ' }}</template
+                    >
+                  </p>
+                </div>
+              </div>
+
+              <!-- 目的: 書いてある作品だけ(コーディングは書かない) -->
+              <template v-if="item.purpose">
+                <h3 class="wm-h3">
+                  {{ item.kind === 'banner' ? '制作の目的' : '制作の目的・ターゲット' }}
+                </h3>
+                <p class="wm-purpose">{{ item.purpose }}</p>
+              </template>
+            </div>
           </div>
 
           <div class="wm-col wm-col-info">
-            <!-- Facts -->
-            <div class="facts">
-              <div v-for="f in facts" :key="f.label" class="fact">
-                <p class="fact-label">{{ f.label }}</p>
-                <p class="fact-value">{{ f.value }}</p>
+            <div v-if="item.kind !== 'code'" class="wm-about">
+              <!-- Facts -->
+              <div class="facts">
+                <div v-for="f in facts" :key="f.label" class="fact">
+                  <p class="fact-label">{{ f.label }}</p>
+                  <p class="fact-value">
+                    <template v-for="(part, k) in splitSlash(f.value)" :key="k"
+                      ><span class="fact-part">{{ part }}</span
+                      >{{ ' ' }}</template
+                    >
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <h3 class="wm-h3">
-              {{ item.kind === 'banner' ? '制作の目的' : '制作の目的・ターゲット' }}
-            </h3>
-            <p class="wm-purpose">{{ item.purpose }}</p>
+              <!-- 目的: 書いてある作品だけ(コーディングは書かない) -->
+              <template v-if="item.purpose">
+                <h3 class="wm-h3">
+                  {{ item.kind === 'banner' ? '制作の目的' : '制作の目的・ターゲット' }}
+                </h3>
+                <p class="wm-purpose">{{ item.purpose }}</p>
+              </template>
+            </div>
 
             <h3 class="wm-h3">工夫したポイント</h3>
             <div class="points">
               <div v-for="(p, i) in item.points" :key="i" class="point">
-                <p class="point-no">POINT {{ i + 1 }}</p>
+                <p class="point-no" :style="{ background: item.chip }">POINT {{ i + 1 }}</p>
                 <p class="point-title">{{ p.title }}</p>
                 <p class="point-body">{{ p.body }}</p>
               </div>
@@ -234,6 +284,12 @@ watch(
   },
 )
 
+// 「HTML / SCSS / jQuery」のような値は「 / 」ごとにかたまりにして、区切りの位置で折り返す
+const splitSlash = (v) =>
+  String(v ?? '')
+    .split(' / ')
+    .map((part, i, arr) => (i < arr.length - 1 ? part + ' /' : part))
+
 const facts = computed(() => {
   const it = props.item
   const base = [{ label: '担当範囲', value: it.role }]
@@ -245,11 +301,7 @@ const facts = computed(() => {
       { label: '使用ツール', value: it.tech },
       { label: '制作期間', value: it.period },
     ]
-  return [
-    ...base,
-    { label: '使用ツール', value: it.tech },
-    { label: '制作数', value: banners.length + '点' },
-  ]
+  return [...base, { label: '使用ツール', value: it.tech }]
 })
 
 const lpBlocks = computed(() => [
@@ -267,7 +319,9 @@ const ratioOf = (r) => {
   return a / b
 }
 const thumbW = (r) => (ratioOf(r) >= 1 ? '88%' : Math.round(88 * ratioOf(r)) + '%')
-const bigW = (r) => (ratioOf(r) >= 1 ? '92%' : `calc(var(--big-h) * ${ratioOf(r).toFixed(4)})`)
+// 拡大表示の枠: 高さ(--big-h) × 比率で、バナーの大きさぴったりに(横にはみ出すときは 92% まで)
+// こうすると枠の余白に背景色が見えず、どのサイズも暗いステージにバナーだけが乗る
+const bigW = (r) => `min(92%, calc(var(--big-h) * ${ratioOf(r).toFixed(4)}))`
 const bSel = computed(() => (bannerSel.value === null ? null : banners[bannerSel.value]))
 const n = banners.length
 
@@ -356,6 +410,11 @@ onBeforeUnmount(() => {
   @include sp {
     padding-left: 18px;
   }
+}
+
+// 「を しらべた!」は途中で折り返さない(折り返すときは丸ごと次の行へ)
+.nowrap {
+  white-space: nowrap;
 }
 
 .wm-bar-text {
@@ -602,7 +661,12 @@ onBeforeUnmount(() => {
     }
   }
 }
+// 横長バナーは枠も横長に(正方形だと上下が空いて小さく見える)
+.wm-thumb-box.is-wide {
+  aspect-ratio: 9 / 4;
+}
 .wm-thumb-box {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -626,6 +690,31 @@ onBeforeUnmount(() => {
     object-fit: cover;
   }
 }
+// 自主制作のラベル(実案件と見分けられるように。目立ちすぎないよう控えめに)
+.self-tag {
+  display: inline-block;
+  margin-left: 6px;
+  // 日本語の字面が下に寄るので、高さ(17px)はそのままで文字を少し持ち上げる
+  padding: 0 7px 1px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  color: $c-sub;
+  font-family: $f-body;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.6;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+// 拡大表示(黒いウィンドウ)の「ばいたい」の横に置くとき
+.self-tag-dark {
+  background: rgba(255, 255, 255, 0.12);
+  color: $c-window-sub;
+}
+.phrase {
+  display: inline-block;
+}
+
 .wm-thumb-label {
   font-size: 12px;
   font-weight: 700;
@@ -660,6 +749,7 @@ onBeforeUnmount(() => {
   p {
     margin: 0;
     font-size: 16px;
+    white-space: nowrap;
   }
 }
 .banner-big-stage {
@@ -676,6 +766,7 @@ onBeforeUnmount(() => {
   }
 }
 .banner-big-img {
+  position: relative;
   max-height: 100%;
   max-width: 92%;
   border: 1.5px solid $c-black;
@@ -730,6 +821,12 @@ onBeforeUnmount(() => {
   .banner-big-head & {
     color: $c-window-sub;
     font-size: 14px;
+    white-space: nowrap; // 「Bボタン:いちらんへ」を途中で折り返さない
+  }
+
+  // まえ / つぎ: ドット文字の字面が下に寄るので 1px 持ち上げる
+  .banner-big-nav & {
+    padding: 3px 10px 5px;
   }
 }
 
@@ -739,6 +836,10 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 28px;
+}
+// コーディング作品の担当範囲は、横いっぱいにして1行で見せる
+.fact.fact-wide {
+  flex-basis: 100%;
 }
 .fact {
   flex: 1 1 130px;
@@ -755,6 +856,9 @@ onBeforeUnmount(() => {
   font-size: 12px;
   font-weight: 700;
   color: $c-blue-text;
+}
+.fact-part {
+  display: inline-block;
 }
 .fact-value {
   font-size: 14px;
@@ -777,23 +881,41 @@ onBeforeUnmount(() => {
   gap: 12px;
   margin-bottom: 28px;
 }
+// 「POINT 1」とタイトルを同じ行に並べ、説明はその下に全幅で
 .point {
   flex: 1 1 180px;
   min-width: 0;
   padding: 16px 18px;
   background: $c-bg;
   border-radius: 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+
+  // SP: ラベルの下でタイトルを改行
+  @include sp {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   p {
     margin: 0;
   }
 }
+// 「POINT 1」は、作品のカテゴリ色のピル型ラベルに(Making of の STEP チップと同じ形)
 .point-no {
+  justify-self: start;
   margin-bottom: 4px !important;
+  // 英字の大文字と数字だけなので、上の余白を多めにして字面を中央に
+  padding: 4px 10px 0;
+  border: 1.5px solid $c-black;
+  border-radius: 999px;
   font-family: $f-en;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  color: $c-blue-text;
+  line-height: 1.4;
+  color: $c-black;
+  white-space: nowrap;
 }
 .point-title {
   margin-bottom: 4px !important;
@@ -802,6 +924,7 @@ onBeforeUnmount(() => {
   color: $c-black;
 }
 .point-body {
+  grid-column: 1 / -1;
   font-size: 13px;
 }
 
@@ -825,8 +948,25 @@ onBeforeUnmount(() => {
   font-size: 15px;
   text-decoration: none;
 
-  &:hover {
+  // ほかのピル型リンク(PillLink)と同じく、ホバーで少し浮かせる
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
     color: $c-black;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 0 $c-black;
+  }
+
+  @include reduced {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
   }
 }
 .site-link-icon {
@@ -853,9 +993,10 @@ onBeforeUnmount(() => {
     padding-bottom: 18px;
   }
 }
+// ドット文字は字面が下に寄るので、上下の余白で 1px 持ち上げて中央に
 .pager-btn {
   min-height: 44px;
-  padding: 6px 16px;
+  padding: 5px 16px 7px;
   background: $c-white;
   border: 1.5px solid $c-black;
   border-radius: 999px;
@@ -897,6 +1038,11 @@ onBeforeUnmount(() => {
     padding: 20px 32px 0;
   }
 
+  // LP: 左はスマホ枠(300px)ぴったりにして、そのぶん右の文章を広く(行数を減らして画面におさめる)
+  .wm-body.is-lp {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+
   .wm-head {
     grid-column: 1 / -1;
   }
@@ -927,22 +1073,33 @@ onBeforeUnmount(() => {
   // LP: 縦長スクショは画面の高さに合わせる
   .screen-lp .screen-scroll {
     aspect-ratio: auto;
-    height: clamp(240px, calc(100dvh - 370px), 533px);
+    height: clamp(240px, calc(100dvh - 374px), 533px);
   }
 
   // バナー拡大: 画面が低いときはステージを縮める
   .banner-big {
-    --big-h: calc(clamp(180px, calc(100dvh - 580px), 320px) - 20px);
+    --big-h: calc(clamp(180px, calc(100dvh - 616px), 320px) - 20px);
   }
   .banner-big-stage {
-    height: clamp(180px, calc(100dvh - 580px), 320px);
+    height: clamp(180px, calc(100dvh - 616px), 320px);
   }
 
   .facts {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
+  }
+  .fact {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .wm-col-media .wm-about {
+    margin-top: 24px;
+  }
+  // 左カラムの最後の要素は下の余白なし
+  .wm-col-media > :last-child {
+    margin-bottom: 0;
   }
   .wm-purpose {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 
   .points {
@@ -952,7 +1109,7 @@ onBeforeUnmount(() => {
   }
   .point {
     flex: 0 0 auto;
-    padding: 12px 16px;
+    padding: 10px 16px;
   }
 
   .wm-links {

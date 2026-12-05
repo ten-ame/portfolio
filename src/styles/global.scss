@@ -8,12 +8,13 @@
 
 html {
   scroll-behavior: smooth;
-  // PC: 追従ヘッダーの下に見出しが来るように(--header-h は SiteHeader が入れる)
-  // SP: 追従するのはメニューボタンだけなので余白のみ
-  scroll-padding-top: 16px;
+  // ページ内リンクで飛んだとき、セクションの頭がぴったり来るように
+  // PC: 追従ヘッダーのすぐ下(--header-h は SiteHeader が入れる) / SP: 画面のいちばん上
+  scroll-padding-top: 0;
 
+  // PC: セクション上の線(1.5px)がヘッダーの下線と重なって1本に見えるよう、線1本ぶん上に止める
   @include pc {
-    scroll-padding-top: calc(var(--header-h, 0px) + 16px);
+    scroll-padding-top: calc(var(--header-h, 0px) - 1.5px);
   }
 
   @include reduced {

@@ -257,12 +257,24 @@ onBeforeUnmount(() => {
   }
 }
 
+// ホバーで「黒の塗り」→「黒い線だけ・背景透明」に
+// 線はふだんから付けておき(塗りと同じ黒なので見えない)、ホバーで大きさが変わらないように
 .pc-nav-contact {
   display: inline-block;
-  padding: 12px 24px 9px;
+  padding: 10.5px 22.5px 7.5px;
   background: $c-black;
   color: $c-white !important;
+  border: 1.5px solid $c-black;
   border-radius: 999px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: transparent;
+    color: $c-black !important;
+  }
 }
 
 .round-btn {

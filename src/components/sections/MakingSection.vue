@@ -41,7 +41,6 @@
         <PillLink :href="profile.links.repo" bg="#78bfe3" icon-bg="#ffffff" external
           >GitHubでコードを見る</PillLink
         >
-        <PillLink :href="profile.links.figma">Figmaのデザインを見る</PillLink>
       </div>
     </div>
   </section>
@@ -252,11 +251,11 @@ import { profile } from '@/data/profile'
   }
 }
 
+// こだわりポイントを横いっぱいに、GitHub のボタンはその下に中央寄せ
 .making-bottom {
   display: flex;
+  flex-direction: column;
   gap: 32px;
-  flex-wrap: wrap;
-  align-items: stretch;
 
   @include sp {
     gap: 20px;
@@ -264,7 +263,6 @@ import { profile } from '@/data/profile'
 }
 
 .points {
-  flex: 2 1 560px;
   min-width: 0;
 }
 
@@ -275,12 +273,23 @@ import { profile } from '@/data/profile'
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  // PC: 横いっぱいのウィンドウなので2列に
+  @include pc {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 40px;
+  }
+
   font-size: 18px;
   line-height: 1.6;
 
   li {
     display: flex;
     gap: 10px;
+    // 「ドットえは ぜんぶ SVG で…」のように空白で区切ってあるので、空白の位置でだけ折り返す
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   @include sp {
@@ -294,15 +303,11 @@ import { profile } from '@/data/profile'
 }
 
 .making-links {
-  flex: 1 1 300px;
-  min-width: 0;
   display: flex;
-  flex-direction: column;
   justify-content: center;
-  gap: 16px;
 
-  @include sp {
-    gap: 12px;
+  > * {
+    flex: 0 1 360px;
   }
 }
 </style>

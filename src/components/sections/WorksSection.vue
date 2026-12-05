@@ -21,7 +21,11 @@
       <TransitionGroup tag="ul" name="card" class="grid">
         <li v-for="w in list" :key="w.id">
           <button type="button" class="card" aria-haspopup="dialog" @click="open(w, $event)">
-            <span class="card-shot" :style="{ background: w.tint }">
+            <span
+              class="card-shot"
+              :class="{ 'card-shot-border': w.thumbBorder }"
+              :style="{ background: w.tint }"
+            >
               <img v-if="w.thumb" :src="w.thumb" :alt="''" />
               <template v-else>{{ w.shot }}</template>
             </span>
@@ -243,6 +247,17 @@ function go(d) {
     height: 180px;
     border-radius: 12px;
     font-size: 13px;
+  }
+}
+
+// 白っぽい画像は、カードの白と見分けがつくよう薄い線で囲む(データで thumbBorder: true)
+.card-shot-border {
+  box-shadow: inset 0 0 0 1px $c-line;
+
+  img {
+    // 線の内側に画像を収める
+    padding: 1px;
+    border-radius: inherit;
   }
 }
 

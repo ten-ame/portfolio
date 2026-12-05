@@ -24,6 +24,8 @@ export const profile = local.profile ?? {
   // 経歴は .env.local の VITE_CAREER(\n の位置で表示も改行される)
   career: lines(env.VITE_CAREER),
   values: '[仕事の進め方や価値観を2〜3行]',
+  copyrightName: github, // フッターの © に出る名前(GitHub のユーザー名)
+  catNames: 'くろ・グレー', // フッターの STAFF に出る ねこの名前
   likes: {
     cats: 'タキシードの黒ねこと グレーのもふもふねこ。[2ひきのエピソードを1行]',
     games: '[好きなジャンルや、遊び方を1〜2行]',

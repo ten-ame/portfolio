@@ -1,6 +1,7 @@
 // ===== 制作実績 =====
 // kind: 'code'(コーディング) / 'lp'(LPデザイン) / 'banner'(バナー)
 // 画像を用意したら src/assets/works/ に置いて import し、thumb / ogp(コーディング) / shots.lp(LP) / src(バナー) に入れる
+// 白っぽい画像は thumbBorder: true で、一覧のカード画像に薄い枠線を付けられる
 
 // 本番用テキストは src/data/local/works.js に書く(GitHub に上げない)
 // そこで export したものがあれば、このファイルのプレースホルダーより優先される

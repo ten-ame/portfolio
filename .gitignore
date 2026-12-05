@@ -30,6 +30,7 @@ public/resume.pdf
 src/assets/banner/
 src/assets/coding/
 src/assets/lp/
+src/assets/making/
 design/
 
 # 本番用テキスト(src/data/local/ の写しに書く)は GitHub に上げない

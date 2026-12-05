@@ -40,8 +40,11 @@
       </div>
 
       <p class="staff">
-        <span style="color: #1f6f94">STAFF</span>
-        デザイン {{ profile.name }} / コーディング {{ profile.name }} / ねこ くろ・グレー
+        <!-- 区切りごとにかたまりにして、折り返すときは「/」のあとで改行。「/」のあとの半角スペースは {{ ' ' }} で入れる(改行だけの空白は Vue が消すため) -->
+        <span class="staff-part"
+          ><span style="color: #1f6f94">STAFF</span> デザイン・コーディング
+          {{ profile.name }} /</span
+        >{{ ' ' }}<span class="staff-part">ねこ {{ profile.catNames }}</span>
       </p>
 
       <div class="curtain-call" aria-hidden="true">
@@ -53,7 +56,7 @@
     </div>
 
     <div class="footer-bar">
-      <span class="tag">© {{ profile.year }} {{ profile.name }}</span>
+      <span class="tag">© {{ profile.year }} {{ profile.copyrightName }}</span>
       <span class="tag" style="letter-spacing: 0.06em">TO BE CONTINUED…</span>
     </div>
   </footer>
@@ -173,7 +176,7 @@ const twinkles = [
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  padding: 2px 6px;
+  padding: 1px 6px 3px; // ドット文字の字面が下に寄るので 1px 持ち上げる
   color: $c-white;
   text-decoration: none;
   border-radius: 6px;
@@ -204,6 +207,10 @@ const twinkles = [
   @include sp {
     font-size: 12px;
   }
+}
+
+.staff-part {
+  display: inline-block;
 }
 
 .curtain-call {
@@ -284,6 +291,11 @@ const twinkles = [
   background: $c-white;
   border: 1.5px solid $c-black;
   border-radius: 6px;
+
+  // SP: ドット文字の字面が下に寄って見えるので 1px 持ち上げる
+  @include sp {
+    padding: 1px 10px 3px;
+  }
 }
 
 @include reduced {
