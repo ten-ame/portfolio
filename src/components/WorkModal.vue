@@ -25,10 +25,24 @@
           <div class="wm-col wm-col-media">
             <!-- コーディング: OGP画像 -->
             <div v-if="item.kind === 'code'" class="media">
+              <!-- 画像まるごとサイトへのリンク。右下の丸い矢印で、押せることを伝える -->
+              <a
+                v-if="item.ogp && item.url && item.url !== '#'"
+                :href="item.url"
+                class="ogp-link"
+                target="_blank"
+                rel="noopener"
+                :aria-label="`${item.title} のサイトを見る(新しいタブで開く)`"
+              >
+                <img loading="lazy" decoding="async" class="ogp-img" :src="item.ogp" alt="" />
+                <span class="ogp-link-icon" aria-hidden="true"
+                  ><PixelIcon name="arrowRight" :size="14" color="#000000"
+                /></span>
+              </a>
               <img
                 loading="lazy"
                 decoding="async"
-                v-if="item.ogp"
+                v-else-if="item.ogp"
                 class="ogp-img"
                 :src="item.ogp"
                 :alt="`${item.title} のOGP画像`"
@@ -174,15 +188,6 @@
                 <p class="banner-hint">クリックで おおきく みられます</p>
               </template>
             </div>
-            <div v-if="item.kind === 'code'" class="wm-links">
-              <a :href="item.url" class="site-link" target="_blank" rel="noopener">
-                サイトを見る
-                <span class="site-link-icon"
-                  ><PixelIcon name="arrowRight" :size="14" color="#000000"
-                /></span>
-              </a>
-            </div>
-
             <!-- 担当範囲など + 目的
                  コーディング: 左カラム(画像の下) / LP・バナー: 画像が高いので右カラム(工夫したポイントの上) -->
             <div v-if="item.kind === 'code'" class="wm-about">
@@ -942,48 +947,22 @@ onBeforeUnmount(() => {
   font-size: 13px;
 }
 
-.wm-links {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 24px;
-}
-.site-link {
-  flex: 0 1 360px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 8px 8px 24px;
-  background: $c-blue;
-  border: 1.5px solid $c-black;
-  border-radius: 999px;
-  color: $c-black;
-  font-weight: 700;
-  font-size: 15px;
-  text-decoration: none;
+// OGP 画像まるごとリンク(ホバーで変わるのは右下の丸い矢印だけ。暗い画像でも分かるように)
+.ogp-link {
+  position: relative;
+  display: block;
+  max-width: 640px;
+  margin: 0 auto;
 
-  // ほかのピル型リンク(PillLink)と同じく、ホバーで少し浮かせる
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
-
-  &:hover,
-  &:focus-visible {
-    color: $c-black;
-    transform: translateY(-2px);
-    box-shadow: 0 3px 0 $c-black;
-  }
-
-  @include reduced {
-    transition: none;
-
-    &:hover,
-    &:focus-visible {
-      transform: none;
-    }
+  .media & .ogp-img {
+    margin: 0;
   }
 }
-.site-link-icon {
+// 右下の丸い矢印(押せるしるし)
+.ogp-link-icon {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -992,6 +971,12 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.15s ease;
+
+  .ogp-link:hover &,
+  .ogp-link:focus-visible & {
+    background: $c-blue;
+  }
 }
 
 .wm-pager {
@@ -1124,10 +1109,6 @@ onBeforeUnmount(() => {
   .point {
     flex: 0 0 auto;
     padding: 10px 16px;
-  }
-
-  .wm-links {
-    margin: 20px 0 0;
   }
 
   .wm-pager {
