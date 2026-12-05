@@ -1,0 +1,71 @@
+// デザインのカラー・フォント・ブレークポイント
+// どのコンポーネントからも `@use '@/styles/tokens' as *;` で読み込める
+
+$c-black: #000000;
+$c-ink: #333333;
+$c-sub: #555555;
+$c-bg: #f2f2f2;
+$c-white: #ffffff;
+$c-window: #1f1f1f;
+$c-window-sub: #cfcfcf;
+$c-dash: #9a9a9a;
+$c-line: #cecece;
+
+$c-blue: #78bfe3;
+$c-blue-tint: #dcecf5;
+$c-blue-text: #1f6f94;
+$c-purple: #ddd2f5;
+$c-purple-tint: #efeaf9;
+$c-yellow: #f7f0a0;
+$c-yellow-tint: #fcf9dc;
+$c-gold: #f4da49;
+$c-marker: #f8f9a7;
+$c-orange: #ea8456;
+
+$f-body: 'Noto Sans JP', system-ui, sans-serif;
+$f-dot: 'DotGothic16', 'Noto Sans JP', sans-serif;
+$f-en: 'Josefin Sans', sans-serif;
+
+$container: 1240px;
+$bp-sp: 767px;
+
+@mixin sp {
+  @media (max-width: $bp-sp) {
+    @content;
+  }
+}
+
+@mixin pc {
+  @media (min-width: $bp-sp + 1) {
+    @content;
+  }
+}
+
+@mixin reduced {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin container {
+  max-width: $container;
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
+  box-sizing: border-box;
+
+  @include sp {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+// 黒いゲームウィンドウの枠
+@mixin game-window {
+  background: $c-window;
+  border: 4px solid $c-white;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px $c-black;
+  color: $c-white;
+  font-family: $f-dot;
+}

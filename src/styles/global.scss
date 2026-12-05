@@ -1,0 +1,197 @@
+@use 'tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  // PC: 追従ヘッダーの下に見出しが来るように(--header-h は SiteHeader が入れる)
+  // SP: 追従するのはメニューボタンだけなので余白のみ
+  scroll-padding-top: 16px;
+
+  @include pc {
+    scroll-padding-top: calc(var(--header-h, 0px) + 16px);
+  }
+
+  @include reduced {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: $c-bg;
+  color: $c-ink;
+  font-family: $f-body;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: $c-blue-text;
+
+  &:hover {
+    color: #185478;
+  }
+}
+
+button {
+  font: inherit;
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+:focus-visible {
+  outline: 3px solid $c-blue;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// ===== ドット絵アニメーション(どのコンポーネントでも使う) =====
+
+// ねこ・賢者のあしぶみ(2コマ)
+.cat .fa {
+  animation: cat-a 0.6s steps(1, end) infinite;
+}
+.cat .fb {
+  opacity: 0;
+  animation: cat-b 0.6s steps(1, end) infinite;
+}
+@keyframes cat-a {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes cat-b {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+// カーソルの点滅
+.blink {
+  animation: blink 0.8s steps(1, end) infinite;
+}
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+// 左右に歩いて折り返す(幅は --walker-size で指定)
+.walker {
+  position: absolute;
+  bottom: 2px;
+  animation: walk var(--walker-duration, 16s) linear infinite;
+  animation-delay: var(--walker-delay, 0s);
+}
+@keyframes walk {
+  0% {
+    left: 0;
+    transform: scaleX(-1);
+  }
+  49.99% {
+    left: calc(100% - var(--walker-size, 48px));
+    transform: scaleX(-1);
+  }
+  50% {
+    left: calc(100% - var(--walker-size, 48px));
+    transform: scaleX(1);
+  }
+  99.99% {
+    left: 0;
+    transform: scaleX(1);
+  }
+  100% {
+    left: 0;
+    transform: scaleX(-1);
+  }
+}
+
+// ウィンドウが開く/閉じる
+.win-enter-active {
+  transform-origin: center;
+  animation: win-open 0.28s steps(4, end) both;
+}
+.win-leave-active {
+  transform-origin: center;
+  animation: win-close 0.28s steps(4, end) both;
+}
+@keyframes win-open {
+  0% {
+    transform: scale(1, 0.05);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes win-close {
+  0% {
+    transform: scale(1, 1);
+  }
+  100% {
+    transform: scale(1, 0.05);
+    opacity: 0;
+  }
+}
+
+// パッと表示
+.pop {
+  animation: pop 0.2s steps(2, end) both;
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@include reduced {
+  .cat .fa,
+  .cat .fb,
+  .blink,
+  .walker,
+  .win-enter-active,
+  .win-leave-active,
+  .pop {
+    animation: none;
+  }
+  .walker.is-second {
+    left: auto;
+    right: 0;
+  }
+}
