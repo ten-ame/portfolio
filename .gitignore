@@ -31,3 +31,6 @@ src/assets/banner/
 src/assets/coding/
 src/assets/lp/
 design/
+
+# 本番用テキスト(src/data/local/ の写しに書く)は GitHub に上げない
+src/data/local/

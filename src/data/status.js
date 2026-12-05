@@ -1,6 +1,10 @@
 // ===== スキル・実績・ステータス =====
 
-export const skills = [
+// 本番用テキストは src/data/local/status.js に書く(GitHub に上げない)
+// そこで export したものがあれば、このファイルのプレースホルダーより優先される
+const local = Object.values(import.meta.glob('./local/status.js', { eager: true }))[0] ?? {}
+
+export const skills = local.skills ?? [
   { name: 'Vue', pct: 70, level: '[実務]', color: '#78bfe3' },
   { name: 'JavaScript', pct: 60, level: '[実務]', color: '#78bfe3' },
   { name: 'HTML / SCSS', pct: 90, level: '[実務]', color: '#78bfe3' },
@@ -11,11 +15,12 @@ export const skills = [
 ]
 
 export const skillNote =
+  local.skillNote ??
   '[スキルの説明を2〜3行。現場でVueを使っていること、デザインツールも実務で使えること]'
-export const focusTags = ['デザイン再現', '操作感', 'アニメーション']
+export const focusTags = local.focusTags ?? ['デザイン再現', '操作感', 'アニメーション']
 
 // MV のステータス画面
-export const heroStatus = {
+export const heroStatus = local.heroStatus ?? {
   rows: [
     { label: 'しょくぎょう', value: 'フロントエンド' },
     { label: 'そうび', value: 'ねこ' },
@@ -28,7 +33,7 @@ export const heroStatus = {
 }
 
 // Achievements 左の「ステータス」
-export const statusCard = {
+export const statusCard = local.statusCard ?? {
   nextLevelPct: 68,
   counts: [
     { label: 'Vue じつむ', value: '[X] ねん' },
@@ -39,7 +44,7 @@ export const statusCard = {
 }
 
 // locked: true は「まだとっていない実績」(？？？？？で表示)
-export const achievements = [
+export const achievements = local.achievements ?? [
   { title: '[実績名 1: Vueで実務開発]', note: '[補足: 担当した機能や期間]' },
   { title: '[実績名 2: 制作サイト XX件]', note: '[補足: 規模や種類]' },
   { title: '[実績名 3: LP制作 XX件]', note: '[補足: 成果や改善率]' },
@@ -51,7 +56,7 @@ export const achievements = [
 ]
 
 // Making of
-export const makingSteps = [
+export const makingSteps = local.makingSteps ?? [
   {
     step: 'STEP 1 ・ DESIGN',
     chip: '#ddd2f5',
@@ -82,9 +87,10 @@ export const makingSteps = [
 ]
 
 export const makingLead =
+  local.makingLead ??
   '[このポートフォリオサイトを、デザインから公開まで一人で作った流れを紹介します]'
 
-export const makingPoints = [
+export const makingPoints = local.makingPoints ?? [
   '[ほかの こだわりを ここに]',
   '[ほかの こだわりを ここに]',
   '[ほかの こだわりを ここに]',

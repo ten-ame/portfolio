@@ -2,12 +2,16 @@
 // [ ] の部分を自分の内容に書きかえてね
 // 名前・メール・GitHub・経歴は個人情報なので、ここではなく .env.local に書く(GitHub に上げない)
 
+// 本番用テキストは src/data/local/profile.js に書く(GitHub に上げない)
+// そこで export したものがあれば、このファイルのプレースホルダーより優先される
+const local = Object.values(import.meta.glob('./local/profile.js', { eager: true }))[0] ?? {}
+
 const env = import.meta.env
 // .env の "\n" を改行にする
 const lines = (v) => (v ?? '').replace(/\\n/g, '\n')
 const github = env.VITE_GITHUB
 
-export const profile = {
+export const profile = local.profile ?? {
   name: env.VITE_NAME,
   nameJa: env.VITE_NAME_JA,
   year: '[YEAR]',
@@ -34,7 +38,7 @@ export const profile = {
   },
 }
 
-export const navItems = [
+export const navItems = local.navItems ?? [
   { id: 'works', en: 'Works', ja: 'さくひん' },
   { id: 'achievements', en: 'Achievements', ja: 'じっせき' },
   { id: 'skills', en: 'Skills', ja: 'つよさ' },

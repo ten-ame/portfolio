@@ -2,13 +2,17 @@
 // kind: 'code'(コーディング) / 'lp'(LPデザイン) / 'banner'(バナー)
 // 画像を用意したら src/assets/works/ に置いて import し、thumb / ogp(コーディング) / shots.lp(LP) / src(バナー) に入れる
 
-export const kinds = {
+// 本番用テキストは src/data/local/works.js に書く(GitHub に上げない)
+// そこで export したものがあれば、このファイルのプレースホルダーより優先される
+const local = Object.values(import.meta.glob('./local/works.js', { eager: true }))[0] ?? {}
+
+export const kinds = local.kinds ?? {
   code: { tag: 'コーディング', chip: '#78bfe3', tint: '#dcecf5' },
   lp: { tag: 'LPデザイン', chip: '#ddd2f5', tint: '#efeaf9' },
   banner: { tag: 'バナー', chip: '#f7f0a0', tint: '#fcf9dc' },
 }
 
-export const filterTabs = [
+export const filterTabs = local.filterTabs ?? [
   { id: 'all', label: 'すべて' },
   { id: 'code', label: 'コーディング' },
   { id: 'lp', label: 'LPデザイン' },
@@ -26,7 +30,7 @@ const lpPoints = [
   { title: '[CTAの見せ方]', body: '[ボタンの位置や文言で意識したこと]' },
 ]
 
-export const banners = [
+export const banners = local.banners ?? [
   {
     size: '1200×628',
     media: 'SNS広告(フィード)',
@@ -71,71 +75,73 @@ export const banners = [
   },
 ]
 
-export const works = [
-  {
-    kind: 'code',
-    title: '[作品名 1]',
-    role: 'デザイン + コーディング',
-    tech: '[Vue / SCSS]',
-    period: '[2週間]',
-    shot: 'スクリーンショット',
-    purpose: '[誰のどんな課題を解決するためのサイトか、2〜3行で]',
-    points: codePoints,
-    url: '#',
-  },
-  {
-    kind: 'code',
-    title: '[作品名 2]',
-    role: 'コーディング',
-    tech: '[JavaScript / SCSS]',
-    period: '[2週間]',
-    shot: 'スクリーンショット',
-    purpose: '[誰のどんな課題を解決するためのサイトか、2〜3行で]',
-    points: codePoints,
-    url: '#',
-  },
-  {
-    kind: 'code',
-    title: '[作品名 3]',
-    role: 'コーディング',
-    tech: '[HTML / CSS / JS]',
-    period: '[2週間]',
-    shot: 'スクリーンショット',
-    purpose: '[誰のどんな課題を解決するためのサイトか、2〜3行で]',
-    points: codePoints,
-    url: '#',
-  },
-  {
-    kind: 'lp',
-    title: '[作品名 4]',
-    role: 'デザイン',
-    tech: '[Figma / Photoshop]',
-    period: '[1週間]',
-    shot: 'LP全体イメージ',
-    purpose: '[誰のどんな課題を解決するためのサイトか、2〜3行で]',
-    points: lpPoints,
-  },
-  {
-    kind: 'lp',
-    title: '[作品名 5]',
-    role: 'デザイン + コーディング',
-    tech: '[Figma / Vue]',
-    period: '[1週間]',
-    shot: 'LP全体イメージ',
-    purpose: '[誰のどんな課題を解決するためのサイトか、2〜3行で]',
-    points: lpPoints,
-  },
-  {
-    kind: 'banner',
-    title: 'バナー制作まとめ',
-    role: 'デザイン',
-    tech: '[Photoshop / Illustrator]',
-    shot: 'バナー一覧',
-    purpose: '[どんな媒体・目的のバナーか、2〜3行で]',
-    points: [
-      { title: '[ひと目で伝わる文字量]', body: '[一瞬で読める情報量にしぼった工夫]' },
-      { title: '[サイズごとの調整]', body: '[縦長・横長でレイアウトを組みかえたこと]' },
-      { title: '[ブランドの統一感]', body: '[色やフォントをそろえて、シリーズに見せたこと]' },
-    ],
-  },
-].map((w, i) => ({ ...w, id: i, ...kinds[w.kind] }))
+export const works = (
+  local.works ?? [
+    {
+      kind: 'code',
+      title: '[作品名 1]',
+      role: 'デザイン + コーディング',
+      tech: '[Vue / SCSS]',
+      period: '[2週間]',
+      shot: 'スクリーンショット',
+      purpose: '[誰のどんな課題を解決するためのサイトか、2〜3行で]',
+      points: codePoints,
+      url: '#',
+    },
+    {
+      kind: 'code',
+      title: '[作品名 2]',
+      role: 'コーディング',
+      tech: '[JavaScript / SCSS]',
+      period: '[2週間]',
+      shot: 'スクリーンショット',
+      purpose: '[誰のどんな課題を解決するためのサイトか、2〜3行で]',
+      points: codePoints,
+      url: '#',
+    },
+    {
+      kind: 'code',
+      title: '[作品名 3]',
+      role: 'コーディング',
+      tech: '[HTML / CSS / JS]',
+      period: '[2週間]',
+      shot: 'スクリーンショット',
+      purpose: '[誰のどんな課題を解決するためのサイトか、2〜3行で]',
+      points: codePoints,
+      url: '#',
+    },
+    {
+      kind: 'lp',
+      title: '[作品名 4]',
+      role: 'デザイン',
+      tech: '[Figma / Photoshop]',
+      period: '[1週間]',
+      shot: 'LP全体イメージ',
+      purpose: '[誰のどんな課題を解決するためのサイトか、2〜3行で]',
+      points: lpPoints,
+    },
+    {
+      kind: 'lp',
+      title: '[作品名 5]',
+      role: 'デザイン + コーディング',
+      tech: '[Figma / Vue]',
+      period: '[1週間]',
+      shot: 'LP全体イメージ',
+      purpose: '[誰のどんな課題を解決するためのサイトか、2〜3行で]',
+      points: lpPoints,
+    },
+    {
+      kind: 'banner',
+      title: 'バナー制作まとめ',
+      role: 'デザイン',
+      tech: '[Photoshop / Illustrator]',
+      shot: 'バナー一覧',
+      purpose: '[どんな媒体・目的のバナーか、2〜3行で]',
+      points: [
+        { title: '[ひと目で伝わる文字量]', body: '[一瞬で読める情報量にしぼった工夫]' },
+        { title: '[サイズごとの調整]', body: '[縦長・横長でレイアウトを組みかえたこと]' },
+        { title: '[ブランドの統一感]', body: '[色やフォントをそろえて、シリーズに見せたこと]' },
+      ],
+    },
+  ]
+).map((w, i) => ({ ...w, id: i, ...kinds[w.kind] }))

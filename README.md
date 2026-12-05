@@ -15,6 +15,10 @@ npm run preview  # build したものをローカルで確認
 
 `[ ]` のプレースホルダーは、ほぼすべて `src/data/` にまとまっている。
 
+本番用のテキストは `src/data/local/`(`.gitignore` 済みで GitHub には上がらない)に書く。
+`src/data/local/profile.js` などで export したものが、`src/data/` のプレースホルダーより優先される。
+`src/data/local/` がなければ(クローンした直後など)プレースホルダーのまま表示される。
+
 名前・メール・GitHub のユーザー名・経歴は個人情報なので、`src/data/` ではなく
 `.env.local` に書く(`.gitignore` 済みで GitHub には上がらない)。
 書く項目は `.env` を参照。`.env.local` に書いた値が `.env` のプレースホルダーより優先される。
