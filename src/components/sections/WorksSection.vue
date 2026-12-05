@@ -26,7 +26,7 @@
               :class="{ 'card-shot-border': w.thumbBorder }"
               :style="{ background: w.tint }"
             >
-              <img v-if="w.thumb" :src="w.thumb" :alt="''" />
+              <img loading="lazy" decoding="async" v-if="w.thumb" :src="w.thumb" :alt="''" />
               <template v-else>{{ w.shot }}</template>
             </span>
             <span class="card-body">

@@ -26,6 +26,8 @@
             <!-- コーディング: OGP画像 -->
             <div v-if="item.kind === 'code'" class="media">
               <img
+                loading="lazy"
+                decoding="async"
                 v-if="item.ogp"
                 class="ogp-img"
                 :src="item.ogp"
@@ -49,7 +51,13 @@
                     aria-label="LPの全体画像(スクロールできます)"
                     @scroll="onScroll('lp', $event)"
                   >
-                    <img v-if="item.shots?.lp" :src="item.shots.lp" alt="" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      v-if="item.shots?.lp"
+                      :src="item.shots.lp"
+                      alt=""
+                    />
                     <template v-else>
                       <div
                         v-for="b in lpBlocks"
@@ -89,7 +97,13 @@
                       background: bSel.bg,
                     }"
                   >
-                    <img v-if="bSel.src" :src="bSel.src" :alt="bSel.media + ' ' + bSel.size" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      v-if="bSel.src"
+                      :src="bSel.src"
+                      :alt="bSel.media + ' ' + bSel.size"
+                    />
                     <template v-else>{{ bSel.size }}</template>
                   </div>
                 </div>
@@ -144,7 +158,7 @@
                         class="wm-thumb-img"
                         :style="{ aspectRatio: b.ratio, width: thumbW(b.ratio), background: b.bg }"
                       >
-                        <img v-if="b.src" :src="b.src" alt="" />
+                        <img loading="lazy" decoding="async" v-if="b.src" :src="b.src" alt="" />
                         <template v-else>{{ b.size }}</template>
                       </span>
                     </span>

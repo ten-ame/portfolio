@@ -7,7 +7,7 @@
       <template v-for="(s, i) in makingSteps" :key="s.step">
         <li class="step">
           <div class="step-shot" :style="{ background: s.tint }">
-            <img v-if="s.img" :src="s.img" alt="" />
+            <img loading="lazy" decoding="async" v-if="s.img" :src="s.img" alt="" />
             <template v-else
               >{{ s.shot }}<br class="pc" /><span class="pc">(スクリーンショット)</span></template
             >
