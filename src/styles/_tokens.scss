@@ -36,7 +36,8 @@ $bp-sp: 767px;
 }
 
 @mixin pc {
-  @media (min-width: $bp-sp + 1) {
+  // 計算は #{} で囲む(VS Code の SCSS チェックがメディアクエリ内の計算を読めないため)
+  @media (min-width: #{$bp-sp + 1}) {
     @content;
   }
 }
