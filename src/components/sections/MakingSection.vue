@@ -33,7 +33,7 @@
       <GameWindow title="こだわりポイント" class="points">
         <ul class="points-list">
           <li v-for="(p, i) in makingPoints" :key="i">
-            <span aria-hidden="true" style="color: #f4da49">▶</span><span>{{ p }}</span>
+            <span aria-hidden="true" style="color: #f4da49">▶&#xFE0E;</span><span>{{ p }}</span>
           </li>
         </ul>
       </GameWindow>
@@ -145,6 +145,9 @@ import { profile } from '@/data/profile'
     width: 100%;
     height: 100%;
     object-fit: cover;
+    // SP は枠が横長で上下が切れるので、上を基準に切り取る
+    // (エディタのタブ・ブラウザの枠・アートボードのラベルなど、大事なものが上にあるため)
+    object-position: center top;
   }
 
   @include sp {

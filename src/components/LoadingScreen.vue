@@ -18,9 +18,6 @@
         <div class="loading-gauge" aria-hidden="true">
           <div class="loading-gauge-fill" />
         </div>
-        <p class="loading-skip">
-          <span class="pc-only">クリック</span><span class="sp-only">タップ</span>で スキップ
-        </p>
       </div>
     </div>
   </Transition>
@@ -99,17 +96,6 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 
-.pc-only {
-  @include sp {
-    display: none;
-  }
-}
-.sp-only {
-  @include pc {
-    display: none;
-  }
-}
-
 .loading-inner {
   width: min(280px, 80vw);
   text-align: center;
@@ -168,12 +154,6 @@ onBeforeUnmount(() => {
   to {
     width: 100%;
   }
-}
-
-.loading-skip {
-  margin: 14px 0 0;
-  font-size: 12px;
-  color: $c-sub;
 }
 
 // 閉じるときは、カクカク3段階で消える

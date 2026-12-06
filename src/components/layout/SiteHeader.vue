@@ -54,7 +54,7 @@
                 aria-hidden="true"
                 class="command-cur blink"
                 :style="{ visibility: cur === i ? 'visible' : 'hidden' }"
-                >▶</span
+                >▶&#xFE0E;</span
               >
               <span class="command-en">{{ n.en }}</span>
               <span class="command-ja">{{ n.ja }}</span>

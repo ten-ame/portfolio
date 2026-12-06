@@ -5,7 +5,7 @@
         <!-- Top bar -->
         <div class="wm-bar">
           <p class="wm-bar-text">
-            <span aria-hidden="true" style="color: #f4da49">▶ </span>{{ item.title }}
+            <span aria-hidden="true" style="color: #f4da49">▶&#xFE0E; </span>{{ item.title }}
             <span class="nowrap">を しらべた!</span>
           </p>
           <button type="button" class="wm-close wm-btn" aria-label="閉じる" @click="emit('close')">
@@ -56,7 +56,8 @@
             <div v-else-if="item.kind === 'lp'" class="media">
               <div class="screen screen-lp">
                 <p class="screen-label">
-                  <span aria-hidden="true" style="color: #f4da49">▶ </span>LP の ぜんたい(SP)
+                  <span aria-hidden="true" style="color: #f4da49">▶&#xFE0E; </span>LP の
+                  ぜんたい(SP)
                 </p>
                 <div class="screen-view" style="background: #f2f2f2">
                   <div
@@ -145,7 +146,7 @@
                     aria-label="前のバナー"
                     @click="bannerSel = (bannerSel - 1 + n) % n"
                   >
-                    <span style="color: #f4da49">◀</span> まえ
+                    <span style="color: #f4da49">◀&#xFE0E;</span> まえ
                   </button>
                   <button
                     type="button"
@@ -153,7 +154,7 @@
                     aria-label="次のバナー"
                     @click="bannerSel = (bannerSel + 1) % n"
                   >
-                    つぎ <span style="color: #f4da49">▶</span>
+                    つぎ <span style="color: #f4da49">▶&#xFE0E;</span>
                   </button>
                 </div>
               </div>
@@ -261,7 +262,7 @@
             aria-label="前の作品"
             @click="emit('prev')"
           >
-            ◀ まえ
+            ◀&#xFE0E; まえ
           </button>
           <button
             type="button"
@@ -269,7 +270,7 @@
             aria-label="次の作品"
             @click="emit('next')"
           >
-            つぎ ▶
+            つぎ ▶&#xFE0E;
           </button>
         </div>
       </div>

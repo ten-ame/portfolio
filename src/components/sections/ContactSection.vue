@@ -21,7 +21,7 @@
               aria-hidden="true"
               class="menu-cur"
               :style="{ visibility: cur === i ? 'visible' : 'hidden' }"
-              >▶</span
+              >▶&#xFE0E;</span
             >{{ o.label }}
           </a>
         </nav>

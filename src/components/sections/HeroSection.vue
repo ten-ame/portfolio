@@ -70,7 +70,7 @@
 
     <div class="hero-box">
       <button v-if="showPress" ref="pressBtn" type="button" class="press" @click="onStart">
-        <span aria-hidden="true" class="press-cur">▶</span>PRESS START
+        <span aria-hidden="true" class="press-cur">▶&#xFE0E;</span>PRESS START
       </button>
 
       <Transition name="win" @after-leave="onWindowClosed">
@@ -110,7 +110,7 @@
                 <p class="status-special">
                   <span class="sub special-label">とくぎ </span>
                   <span v-for="s in heroStatus.specials" :key="s" class="special"
-                    ><span aria-hidden="true" style="color: #f4da49">▶</span>{{ s }}</span
+                    ><span aria-hidden="true" style="color: #f4da49">▶&#xFE0E;</span>{{ s }}</span
                   >
                 </p>
               </div>
@@ -135,7 +135,7 @@
                   aria-hidden="true"
                   class="blink"
                   :style="{ color: '#f4da49', visibility: cur === i ? 'visible' : 'hidden' }"
-                  >▶</span
+                  >▶&#xFE0E;</span
                 >{{ c.label }}
               </a>
             </nav>
@@ -368,7 +368,10 @@ async function onWindowClosed() {
   }
 }
 
+// 三角のぶん文字が右に寄って見えるので、少し左に寄せて重心を中央に
 .press {
+  position: relative;
+  left: -10px;
   display: inline-flex;
   align-items: center;
   gap: 16px;
@@ -380,7 +383,7 @@ async function onWindowClosed() {
   font-family: $f-en;
   font-weight: 700;
   font-size: 30px;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.2em;
   color: $c-black;
 
   &:focus-visible {
@@ -389,20 +392,26 @@ async function onWindowClosed() {
   }
 
   @include sp {
+    left: -8px;
     gap: 12px;
     margin-top: 16px;
     font-size: 22px;
-    letter-spacing: 0.25em;
   }
 }
 
+// 三角はほかと同じドット文字で(英字フォントに ▶ がなく、iPhone で絵文字になるため)
 .press-cur {
   display: inline-block;
+  // 英字(PRESS START)の字面の中心にそろえる(ドット文字の三角は下に寄るため)
+  position: relative;
+  top: -6px;
+  font-family: $f-dot;
   font-size: 24px;
   animation: press-blink 1.2s steps(1, end) infinite;
   transition: transform 0.1s;
 
   @include sp {
+    top: -4px;
     font-size: 18px;
   }
 }

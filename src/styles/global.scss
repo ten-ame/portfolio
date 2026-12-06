@@ -22,6 +22,16 @@ html {
   }
 }
 
+// SP: ページ内リンクで飛んだとき、どのセクションも上に線が見えるようにそろえる
+// (上に線がないセクションは 1.5px 上で止めて、ひとつ前のセクションの下線を見せる)
+#achievements,
+#making,
+#contact {
+  @include sp {
+    scroll-margin-top: 1.5px;
+  }
+}
+
 body {
   margin: 0;
   background: $c-bg;

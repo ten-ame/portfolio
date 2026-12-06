@@ -25,15 +25,14 @@
         </p>
         <ul class="ending-cmds">
           <li>
-            <a href="#contact" class="ending-cmd">
-              <PixelIcon name="cursor" :size="12" color="#f4da49" class="ending-cur" />なかまに
-              さそう(れんらくする)
+            <a :href="profile.links.email" class="ending-cmd">
+              <PixelIcon name="cursor" :size="12" color="#f4da49" class="ending-cur" />れんらくする
             </a>
           </li>
           <li>
             <a href="#top" class="ending-cmd">
-              <PixelIcon name="cursor" :size="12" color="#f4da49" class="ending-cur" />さいしょから
-              あそぶ
+              <PixelIcon name="cursor" :size="12" color="#f4da49" class="ending-cur" />もういちど
+              ぼうけんする
             </a>
           </li>
         </ul>
@@ -204,7 +203,9 @@ const twinkles = [
   line-height: 1.8;
   text-align: center;
 
+  // SP: うしろの丘が下の段より高くはみ出すので、PC と同じくらい(約28px)すき間をあける
   @include sp {
+    margin-bottom: 58px;
     font-size: 12px;
   }
 }

@@ -36,7 +36,8 @@
               <span class="card-meta">{{ w.tech }}</span>
               <span class="card-more">
                 <span class="card-more-text"
-                  ><span aria-hidden="true" class="card-cur blink">▶</span>くわしく見る</span
+                  ><span aria-hidden="true" class="card-cur blink">▶&#xFE0E;</span
+                  >くわしく見る</span
                 >
                 <span class="card-plus"><PixelIcon name="plus" :size="14" color="#000000" /></span>
               </span>

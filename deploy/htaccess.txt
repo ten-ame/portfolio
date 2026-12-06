@@ -1,0 +1,18 @@
+# ===== Xserver の public_html/.htaccess に貼り付ける設定 =====
+#
+# 使い方:
+#   1. サーバーパネル「アクセス制限」でパスワードを先に設定する
+#      (Xserver が .htaccess にパスワードの設定を書き込む)
+#   2. サーバーパネル「.htaccess 編集」を開き、
+#      下の「ここから」〜「ここまで」を、いちばん上に貼り付ける
+#      ※ すでに書かれているパスワードの設定(Auth〜, require〜)は消さないこと
+#
+# このファイルは public/ に置かない(dist に入ると、アップロードしたときに
+# パスワードの設定を上書きしてしまうため)
+
+# ---- ここから ----
+# http でアクセスされたら https に転送する
+RewriteEngine On
+RewriteCond %{HTTPS} !on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# ---- ここまで ----
